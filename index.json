@@ -1,0 +1,113 @@
+[
+  {
+    "id": "dynasty-scans",
+    "name": "Dynasty Scans",
+    "lang": "en",
+    "kinds": [
+      "manga"
+    ],
+    "version": "1.0.0",
+    "site": "https://dynasty-scans.com",
+    "content": "mixed",
+    "script": "dynasty-scans/dynasty-scans.js",
+    "sha256": "cf4de0fc4b4ea9df7dec7dd87958ecbd8f227bfd0eefa0e63a8d4d84306773a5"
+  },
+  {
+    "id": "mangapill",
+    "name": "MangaPill",
+    "lang": "en",
+    "kinds": [
+      "manga",
+      "manhua"
+    ],
+    "version": "1.0.0",
+    "site": "https://mangapill.com",
+    "content": "mixed",
+    "script": "mangapill/mangapill.js",
+    "sha256": "956cd27b8cad42be2fa9746adfa3fcf1df610566d74647679f93c51074a7ecc8"
+  },
+  {
+    "id": "mangaread",
+    "name": "MangaRead",
+    "lang": "en",
+    "kinds": [
+      "manga",
+      "manhwa",
+      "manhua"
+    ],
+    "version": "1.0.0",
+    "site": "https://www.mangaread.org",
+    "content": "mixed",
+    "script": "mangaread/mangaread.js",
+    "sha256": "e94f28302b917758fbdada08941acec01f570a0ca46b55a3dcab344e2626141c"
+  },
+  {
+    "id": "manhuaplus",
+    "name": "ManhuaPlus",
+    "lang": "en",
+    "kinds": [
+      "manhua"
+    ],
+    "version": "1.0.0",
+    "site": "https://manhuaplus.com",
+    "content": "mixed",
+    "script": "manhuaplus/manhuaplus.js",
+    "sha256": "7cf86aae0c2dfdec012c64cf77e683904704a5d550c6afd4dd738d80ba9392a9"
+  },
+  {
+    "id": "novelbuddy",
+    "name": "NovelBuddy",
+    "lang": "en",
+    "kinds": [
+      "novel"
+    ],
+    "version": "1.0.0",
+    "site": "https://novelbuddy.me",
+    "content": "mixed",
+    "script": "novelbuddy/novelbuddy.js",
+    "sha256": "40f266671fdcbe0718e3337b87d461989d6ee15f29843693ac55639a88cb4739"
+  },
+  {
+    "id": "novelfire",
+    "name": "NovelFire",
+    "lang": "en",
+    "kinds": [
+      "novel"
+    ],
+    "version": "1.0.0",
+    "site": "https://novelfire.net",
+    "content": "mixed",
+    "script": "novelfire/novelfire.js",
+    "sha256": "93c47bd6d3581e8928fb8770dd7cf60f9055b621c011bb09fef7f550c917fe90"
+  },
+  {
+    "id": "webtoon",
+    "name": "WEBTOON",
+    "lang": "en",
+    "kinds": [
+      "manhwa",
+      "manhua",
+      "manga"
+    ],
+    "version": "1.0.0",
+    "site": "https://www.webtoons.com",
+    "content": "mixed",
+    "script": "webtoon/webtoon.js",
+    "sha256": "ab4bc539aeb0d236ae4bd3d8f388232691b46f3611b212df3bc05f0d42db6722"
+  },
+  {
+    "id": "weebcentral",
+    "name": "Weeb Central",
+    "lang": "en",
+    "kinds": [
+      "manga",
+      "manhwa",
+      "manhua"
+    ],
+    "version": "1.0.0",
+    "site": "https://weebcentral.com",
+    "content": "mixed",
+    "script": "weebcentral/weebcentral.js",
+    "sha256": "bcbbe49fd262ced6765c6bcb5e8a579933e77cf0716b9811c3c59b05abe9f276"
+  }
+]
