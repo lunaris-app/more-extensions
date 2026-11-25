@@ -5,10 +5,14 @@ cover. Each folder holds one script, named after its extension's id.
 
 | Extension     | Site                                                   | Kinds                 | Notes                                                        |
 | ------------- | ------------------------------------------------------ | --------------------- | ------------------------------------------------------------ |
+| 3Hentai       | [3hentai.net](https://3hentai.net)                     | manga                 | NSFW; each gallery is one chapter                             |
+| AsmHentai     | [asmhentai.com](https://asmhentai.com)                 | manga                 | NSFW; each gallery is one chapter                             |
 | Dynasty Scans | [dynasty-scans.com](https://dynasty-scans.com)         | manga                 | Yuri and doujinshi scanlations; some adult titles            |
+| Hitomi.la     | [hitomi.la](https://hitomi.la)                         | manga                 | NSFW; search runs in the app; pages are WebP                  |
 | MangaPill     | [mangapill.com](https://mangapill.com)                 | manga, manhua         | Manga only: the site removed its manhwa catalogue            |
 | MangaRead     | [mangaread.org](https://www.mangaread.org)             | manga, manhwa, manhua | Search returns one page of results                            |
 | ManhuaPlus    | [manhuaplus.com](https://manhuaplus.com)               | manhua                | Some adult titles                                             |
+| nhentai       | [nhentai.net](https://nhentai.net)                     | manga                 | NSFW; anonymous API use is limited to ten requests a minute   |
 | NovelBuddy    | [novelbuddy.me](https://novelbuddy.me)                 | novel                 | Some adult titles                                             |
 | NovelFire     | [novelfire.net](https://novelfire.net)                 | novel                 | Long series take a few seconds to list; Cloudflare may ask    |
 | WEBTOON       | [webtoons.com](https://www.webtoons.com)               | manhwa, manhua, manga | Official platform; some mature titles                         |
@@ -27,7 +31,7 @@ In Lunaris:
 1. Open **Extensions** and switch to the **Available** tab.
 2. Scroll to the bottom and click **Add a repo**.
 3. Paste the link above and confirm. Lunaris downloads `index.json` and checks it against
-   `index.json.sig`; the eight extensions appear under the repo's name.
+   `index.json.sig`; the extensions appear under the repo's name.
 4. Click **Install** beside the ones you want.
 5. Find titles in **Browse**, or switch an extension off in the **Installed** tab without
    removing it.
@@ -38,8 +42,8 @@ all** button at the top. Your library, history and downloads are kept.
 To install a single script instead, use **Import script** at the top of **Extensions** and
 pick the `.js` file, such as `mangapill/mangapill.js` from this repo.
 
-Sources tagged `mixed` still appear by default. None of these extensions is marked
-`nsfw`, so **Settings > Sources > Show NSFW extensions** does not need to be on.
+Sources tagged `mixed` still appear by default. 3Hentai, AsmHentai, Hitomi.la and nhentai
+are marked `nsfw`, so turn on **Settings > Sources > Show NSFW extensions** to see them.
 
 Weeb Central and NovelFire may show a Cloudflare check the first time they are used. Pass
 it in the window Lunaris opens; the site keeps the result for later calls.
@@ -66,8 +70,10 @@ LUNARIS_SIGNING_KEY="$(cat ../lunaris-extensions-signing-key)" ./bin/lunaris-ext
 ```
 
 `lunaris-ext` can't pass a Cloudflare check. WEBTOON, MangaPill, MangaRead, ManhuaPlus,
-Dynasty Scans and NovelBuddy work with it; Weeb Central and NovelFire may need the app,
-which solves the check in its own window.
+Dynasty Scans, NovelBuddy, 3Hentai, AsmHentai and nhentai work with it; Weeb Central and
+NovelFire may need the app, which solves the check in its own window. Hitomi.la's search
+builds its results in the browser, so test it in the app; its chapter and page functions
+work with the tool.
 
 Pushing to `main` runs `.github/workflows/publish.yml`, which rebuilds and signs
 `index.json`. Set the `LUNARIS_SIGNING_KEY` repository secret to the key's contents. The
