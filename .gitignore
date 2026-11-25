@@ -1,0 +1,5 @@
+bin/
+*.key
+*.key.pub
+.DS_Store
+node_modules/
