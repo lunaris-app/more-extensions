@@ -42,7 +42,11 @@ extension({
       page > 1
         ? `/page/${page}/?s=${encodeURIComponent(query.trim())}&post_type=wp-manga`
         : `/?s=${encodeURIComponent(query.trim())}&post_type=wp-manga`;
-    const doc = html(get(BASE + path));
+    const res = fetch(BASE + path);
+    // WordPress answers 404 past the last page of results.
+    if (res.status === 404 && page > 1) return [];
+    if (res.status !== 200) throw new Error(`ManhuaPlus: HTTP ${res.status}`);
+    const doc = html(res.text);
     return doc.select(".c-tabs-item__content").flatMap((card) => {
       const link = card.querySelector(".post-title a");
       const title = link?.text();
