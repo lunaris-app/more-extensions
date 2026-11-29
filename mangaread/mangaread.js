@@ -83,7 +83,7 @@ extension({
       tags: doc.select(".genres-content a").map((a) => a.text()),
       status: fields["Status"]?.toLowerCase(),
       author: fields["Authors"] || undefined,
-      artist: fields["Artist"] || undefined,
+      artist: fields["Artists"] || undefined,
       altTitles: fields["Alternative"] ? [fields["Alternative"]] : undefined,
       rating: rating ? Math.round(rating * 2 * 10) / 10 : undefined,
     };
