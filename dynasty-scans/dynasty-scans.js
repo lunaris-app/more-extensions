@@ -54,19 +54,23 @@ extension({
 
   chapters(url) {
     const doc = html(get(url));
-    return doc.select("dl.chapter-list dd").flatMap((row) => {
-      const link = row.querySelector("a.name");
-      const title = link?.text();
-      if (!link || !title) return [];
-      const released = row.select("small")[0]?.text() ?? "";
-      return [
-        {
-          title,
-          url: absolute(link.getAttribute("href") ?? ""),
-          date: isoDate(released.replace(/^released\s+/i, "")),
-        },
-      ];
-    });
+    // The series page lists oldest first.
+    return doc
+      .select("dl.chapter-list dd")
+      .flatMap((row) => {
+        const link = row.querySelector("a.name");
+        const title = link?.text();
+        if (!link || !title) return [];
+        const released = row.select("small")[0]?.text() ?? "";
+        return [
+          {
+            title,
+            url: absolute(link.getAttribute("href") ?? ""),
+            date: isoDate(released.replace(/^released\s+/i, "")),
+          },
+        ];
+      })
+      .reverse();
   },
 
   details(url) {
