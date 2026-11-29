@@ -1,16 +1,42 @@
 [
   {
+    "id": "asmhentai",
+    "name": "AsmHentai",
+    "lang": "multi",
+    "kinds": [
+      "manga"
+    ],
+    "version": "1.0.1",
+    "site": "https://asmhentai.com",
+    "content": "nsfw",
+    "script": "asmhentai/asmhentai.js",
+    "sha256": "16159206c0717680f6bc3d05eec450564f3413454c489b604252e6dd2563a087"
+  },
+  {
     "id": "dynasty-scans",
     "name": "Dynasty Scans",
     "lang": "en",
     "kinds": [
       "manga"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "site": "https://dynasty-scans.com",
     "content": "mixed",
     "script": "dynasty-scans/dynasty-scans.js",
-    "sha256": "cf4de0fc4b4ea9df7dec7dd87958ecbd8f227bfd0eefa0e63a8d4d84306773a5"
+    "sha256": "7e40fb8437e9ad582df9846755db51225df735ee1ac4fee9231ef351a02f3618"
+  },
+  {
+    "id": "hitomi",
+    "name": "Hitomi.la",
+    "lang": "multi",
+    "kinds": [
+      "manga"
+    ],
+    "version": "1.0.0",
+    "site": "https://hitomi.la",
+    "content": "nsfw",
+    "script": "hitomi/hitomi.js",
+    "sha256": "4b317e9f6a0cb60b8e309a30137e4d549496b51a026dc1212e189dd3c6a213d4"
   },
   {
     "id": "mangapill",
@@ -20,11 +46,11 @@
       "manga",
       "manhua"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "site": "https://mangapill.com",
     "content": "mixed",
     "script": "mangapill/mangapill.js",
-    "sha256": "956cd27b8cad42be2fa9746adfa3fcf1df610566d74647679f93c51074a7ecc8"
+    "sha256": "02ad5a2580ce9735a739f0f895d0c85a2b12db8ea6ec8bc48d799c9a374efdce"
   },
   {
     "id": "mangaread",
@@ -35,11 +61,11 @@
       "manhwa",
       "manhua"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "site": "https://www.mangaread.org",
     "content": "mixed",
     "script": "mangaread/mangaread.js",
-    "sha256": "e94f28302b917758fbdada08941acec01f570a0ca46b55a3dcab344e2626141c"
+    "sha256": "5c4073962cd969875e1c0d62f21f2d6e727804731853635a0f868af3552adec8"
   },
   {
     "id": "manhuaplus",
@@ -48,11 +74,25 @@
     "kinds": [
       "manhua"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "site": "https://manhuaplus.com",
     "content": "mixed",
     "script": "manhuaplus/manhuaplus.js",
-    "sha256": "7cf86aae0c2dfdec012c64cf77e683904704a5d550c6afd4dd738d80ba9392a9"
+    "sha256": "04e907b6fa8217c90689359082ec83b83ae2995f7ee2f3355018c1cf9bfd63b5"
+  },
+  {
+    "id": "nhentai",
+    "name": "nhentai",
+    "lang": "multi",
+    "kinds": [
+      "manga"
+    ],
+    "version": "1.0.0",
+    "site": "https://nhentai.net",
+    "content": "nsfw",
+    "script": "nhentai/nhentai.js",
+    "sha256": "e351e97741d31c38cddb7d5a452279f29ecf96d5c4cfd3bde88e1133032066b1",
+    "terms": "nhentai limits anonymous API use to ten requests a minute."
   },
   {
     "id": "novelbuddy",
@@ -74,11 +114,24 @@
     "kinds": [
       "novel"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "site": "https://novelfire.net",
     "content": "mixed",
     "script": "novelfire/novelfire.js",
-    "sha256": "93c47bd6d3581e8928fb8770dd7cf60f9055b621c011bb09fef7f550c917fe90"
+    "sha256": "35005d04fb99921c12cf5e7419f2a699ae3623f8aaed41689060b33e84dffe07"
+  },
+  {
+    "id": "three-hentai",
+    "name": "3Hentai",
+    "lang": "multi",
+    "kinds": [
+      "manga"
+    ],
+    "version": "1.0.1",
+    "site": "https://3hentai.net",
+    "content": "nsfw",
+    "script": "three-hentai/three-hentai.js",
+    "sha256": "c7cac1d08e7fdb39d6ab9ea4bf9a87d35a413193d063197c77a3f2c5acdab843"
   },
   {
     "id": "webtoon",
@@ -89,11 +142,11 @@
       "manhua",
       "manga"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "site": "https://www.webtoons.com",
     "content": "mixed",
     "script": "webtoon/webtoon.js",
-    "sha256": "ab4bc539aeb0d236ae4bd3d8f388232691b46f3611b212df3bc05f0d42db6722"
+    "sha256": "edf99829de99d5c11e941599159aef8c932e324b9754654127b5618d1d6226f4"
   },
   {
     "id": "weebcentral",
@@ -104,10 +157,10 @@
       "manhwa",
       "manhua"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "site": "https://weebcentral.com",
     "content": "mixed",
     "script": "weebcentral/weebcentral.js",
-    "sha256": "bcbbe49fd262ced6765c6bcb5e8a579933e77cf0716b9811c3c59b05abe9f276"
+    "sha256": "b1f5249177986290e347ba6ba7c27271e2964e64a7b1d16162e5bc691b07a5fd"
   }
 ]
