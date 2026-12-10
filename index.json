@@ -6,11 +6,14 @@
     "kinds": [
       "manga"
     ],
-    "version": "1.0.1",
+    "version": "1.1.0",
     "site": "https://asmhentai.com",
     "content": "nsfw",
     "script": "asmhentai/asmhentai.js",
-    "sha256": "16159206c0717680f6bc3d05eec450564f3413454c489b604252e6dd2563a087"
+    "sha256": "21bf0bf5bb4fa6f8731567235f7d75e05b084d4ab2278561329759e16cb64e5b",
+    "listings": [
+      "latest"
+    ]
   },
   {
     "id": "dynasty-scans",
@@ -19,11 +22,14 @@
     "kinds": [
       "manga"
     ],
-    "version": "1.0.1",
+    "version": "1.1.0",
     "site": "https://dynasty-scans.com",
     "content": "mixed",
     "script": "dynasty-scans/dynasty-scans.js",
-    "sha256": "7e40fb8437e9ad582df9846755db51225df735ee1ac4fee9231ef351a02f3618"
+    "sha256": "209aaabcc2fd2d546374753b5766073228a12f3610421a6e23e70549a982b0bb",
+    "listings": [
+      "latest"
+    ]
   },
   {
     "id": "hitomi",
@@ -32,11 +38,15 @@
     "kinds": [
       "manga"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "site": "https://hitomi.la",
     "content": "nsfw",
     "script": "hitomi/hitomi.js",
-    "sha256": "4b317e9f6a0cb60b8e309a30137e4d549496b51a026dc1212e189dd3c6a213d4"
+    "sha256": "96234e03c45f1132b3c0db1f058723f55ba9c8398c43700d2c5d8abbcd264751",
+    "listings": [
+      "popular",
+      "latest"
+    ]
   },
   {
     "id": "mangapill",
@@ -46,11 +56,15 @@
       "manga",
       "manhua"
     ],
-    "version": "1.0.1",
+    "version": "1.1.0",
     "site": "https://mangapill.com",
     "content": "mixed",
     "script": "mangapill/mangapill.js",
-    "sha256": "02ad5a2580ce9735a739f0f895d0c85a2b12db8ea6ec8bc48d799c9a374efdce"
+    "sha256": "324bb29da95c450d6984fc097ad2e7ccc241f860af23c1845c5408821291c4b1",
+    "listings": [
+      "popular",
+      "latest"
+    ]
   },
   {
     "id": "mangaread",
@@ -61,11 +75,15 @@
       "manhwa",
       "manhua"
     ],
-    "version": "1.0.1",
+    "version": "1.1.0",
     "site": "https://www.mangaread.org",
     "content": "mixed",
     "script": "mangaread/mangaread.js",
-    "sha256": "5c4073962cd969875e1c0d62f21f2d6e727804731853635a0f868af3552adec8"
+    "sha256": "85cc1dd68d1cd921432ba4f88c74786c3e3c69f9097eae2c3d3e9b81f2aeef74",
+    "listings": [
+      "popular",
+      "latest"
+    ]
   },
   {
     "id": "manhuaplus",
@@ -74,11 +92,15 @@
     "kinds": [
       "manhua"
     ],
-    "version": "1.0.1",
+    "version": "1.1.0",
     "site": "https://manhuaplus.com",
     "content": "mixed",
     "script": "manhuaplus/manhuaplus.js",
-    "sha256": "04e907b6fa8217c90689359082ec83b83ae2995f7ee2f3355018c1cf9bfd63b5"
+    "sha256": "1929531d8ca1df49b5f8cd78ee13f0d1cabb7a3d7f130cde51160c555006c4fd",
+    "listings": [
+      "popular",
+      "latest"
+    ]
   },
   {
     "id": "nhentai",
@@ -87,12 +109,16 @@
     "kinds": [
       "manga"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "site": "https://nhentai.net",
     "content": "nsfw",
     "script": "nhentai/nhentai.js",
-    "sha256": "e351e97741d31c38cddb7d5a452279f29ecf96d5c4cfd3bde88e1133032066b1",
-    "terms": "nhentai limits anonymous API use to ten requests a minute."
+    "sha256": "da4315fe88d5b0d7ba43abcd0248d85033f9086d04215f3231a5d99f3c1b1fc3",
+    "terms": "nhentai limits anonymous API use to ten requests a minute.",
+    "listings": [
+      "popular",
+      "latest"
+    ]
   },
   {
     "id": "novelbuddy",
@@ -101,11 +127,15 @@
     "kinds": [
       "novel"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "site": "https://novelbuddy.me",
     "content": "mixed",
     "script": "novelbuddy/novelbuddy.js",
-    "sha256": "40f266671fdcbe0718e3337b87d461989d6ee15f29843693ac55639a88cb4739"
+    "sha256": "89b510b1cc89b0e81fc183bb73dc34887db9ee6405247542e34c1e5f56f17315",
+    "listings": [
+      "popular",
+      "latest"
+    ]
   },
   {
     "id": "novelfire",
@@ -114,11 +144,15 @@
     "kinds": [
       "novel"
     ],
-    "version": "1.0.1",
+    "version": "1.1.0",
     "site": "https://novelfire.net",
     "content": "mixed",
     "script": "novelfire/novelfire.js",
-    "sha256": "35005d04fb99921c12cf5e7419f2a699ae3623f8aaed41689060b33e84dffe07"
+    "sha256": "8b6eea5024ab447cfe2f0d395e4b8c25228423b1d655c027bb3e5df7a1e9f458",
+    "listings": [
+      "popular",
+      "latest"
+    ]
   },
   {
     "id": "three-hentai",
@@ -127,11 +161,15 @@
     "kinds": [
       "manga"
     ],
-    "version": "1.0.1",
+    "version": "1.1.0",
     "site": "https://3hentai.net",
     "content": "nsfw",
     "script": "three-hentai/three-hentai.js",
-    "sha256": "c7cac1d08e7fdb39d6ab9ea4bf9a87d35a413193d063197c77a3f2c5acdab843"
+    "sha256": "38213aa238a9b13bbc9f773fa566d1e40a13a16ec646c03212ef6d6b168302b4",
+    "listings": [
+      "popular",
+      "latest"
+    ]
   },
   {
     "id": "webtoon",
@@ -142,11 +180,15 @@
       "manhua",
       "manga"
     ],
-    "version": "1.0.1",
+    "version": "1.1.0",
     "site": "https://www.webtoons.com",
     "content": "mixed",
     "script": "webtoon/webtoon.js",
-    "sha256": "edf99829de99d5c11e941599159aef8c932e324b9754654127b5618d1d6226f4"
+    "sha256": "deb45f13ea48a184563da451f590ab2bbe226d00acbe239fe68518d0fb92ba2e",
+    "listings": [
+      "popular",
+      "latest"
+    ]
   },
   {
     "id": "weebcentral",
@@ -157,10 +199,14 @@
       "manhwa",
       "manhua"
     ],
-    "version": "1.0.1",
+    "version": "1.1.0",
     "site": "https://weebcentral.com",
     "content": "mixed",
     "script": "weebcentral/weebcentral.js",
-    "sha256": "b1f5249177986290e347ba6ba7c27271e2964e64a7b1d16162e5bc691b07a5fd"
+    "sha256": "071d7a07fb068145e18d7ee2c6db6cbc93d52321634999ce3c46c364e5dccfd6",
+    "listings": [
+      "popular",
+      "latest"
+    ]
   }
 ]
