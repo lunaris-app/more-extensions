@@ -32,23 +32,11 @@ function galleryPage(url) {
   return html(get(`${BASE}/g/${galleryId(url)}/`));
 }
 
-extension({
-  info: {
-    id: "asmhentai",
-    name: "AsmHentai",
-    lang: "multi",
-    kinds: ["manga"],
-    version: "1.0.1",
-    api: 2,
-    content: "nsfw",
-    site: BASE,
-  },
-
-  search(query, page) {
-    const doc = html(
-      get(`${BASE}/search/?q=${encodeURIComponent(query.trim())}&page=${page}`),
-    );
-    return doc.select(".preview_item").flatMap((card) => {
+/** The gallery cards of a search or listing page. @param {string} url */
+function cards(url) {
+  return html(get(url))
+    .select(".preview_item")
+    .flatMap((card) => {
       const link = card.querySelector(".cpt a") ?? card.querySelector('a[href^="/g/"]');
       const title = card.querySelector(".caption")?.text();
       if (!link || !title) return [];
@@ -62,6 +50,27 @@ extension({
         },
       ];
     });
+}
+
+extension({
+  info: {
+    id: "asmhentai",
+    name: "AsmHentai",
+    lang: "multi",
+    kinds: ["manga"],
+    version: "1.1.0",
+    api: 2,
+    content: "nsfw",
+    site: BASE,
+  },
+
+  search(query, page) {
+    return cards(`${BASE}/search/?q=${encodeURIComponent(query.trim())}&page=${page}`);
+  },
+
+  // The home page lists the newest galleries; the site has no popular list.
+  latest(page) {
+    return cards(`${BASE}/?page=${page}`);
   },
 
   chapters(url) {

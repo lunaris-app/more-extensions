@@ -34,7 +34,7 @@ extension({
     name: "Dynasty Scans",
     lang: "en",
     kinds: ["manga"],
-    version: "1.0.1",
+    version: "1.1.0",
     api: 2,
     content: "mixed",
     site: BASE,
@@ -50,6 +50,17 @@ extension({
       if (!link || !href.startsWith("/series/")) return [];
       return [{ title: link.text(), url: absolute(href) }];
     });
+  },
+
+  // The series of the newest chapters, from the site's "Recently added" feed;
+  // one-shots outside a series are left out. The site has no popular list.
+  latest(page) {
+    /** @type {{ chapters: { tags: { type: string, name: string, permalink: string }[] }[] }} */
+    const body = JSON.parse(get(`${BASE}/chapters/added.json?page=${page}`));
+    const series = body.chapters.flatMap((c) => c.tags.filter((t) => t.type === "Series"));
+    return series
+      .filter((s, i) => series.findIndex((o) => o.permalink === s.permalink) === i)
+      .map((s) => ({ title: s.name, url: `${BASE}/series/${s.permalink}` }));
   },
 
   chapters(url) {

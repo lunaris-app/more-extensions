@@ -29,36 +29,53 @@ function galleryPage(url) {
   return html(get(`${BASE}/d/${galleryId(url)}`));
 }
 
+/** A page of search results. @param {string} query @param {number} page @param {string} [sort] */
+function results(query, page, sort) {
+  const doc = html(
+    get(`${BASE}/search?q=${encodeURIComponent(query)}&page=${page}${sort ? `&sort=${sort}` : ""}`),
+  );
+  return doc.select(".doujin-col").flatMap((card) => {
+    const link = card.querySelector('a.cover[href*="/d/"]');
+    const title = card.querySelector(".title")?.text();
+    if (!link || !title) return [];
+    const cover = card.querySelector("img[data-src]")?.getAttribute("data-src");
+    return [
+      {
+        title,
+        url: absolute(link.getAttribute("href") ?? ""),
+        cover: cover ? absolute(cover) : undefined,
+        kind: /** @type {Kind} */ ("manga"),
+      },
+    ];
+  });
+}
+
+// Matches every gallery, for the listings: the site's search needs a query.
+const ALL = "pages:>0";
+
 extension({
   info: {
     id: "three-hentai",
     name: "3Hentai",
     lang: "multi",
     kinds: ["manga"],
-    version: "1.0.1",
+    version: "1.1.0",
     api: 2,
     content: "nsfw",
     site: BASE,
   },
 
   search(query, page) {
-    const doc = html(
-      get(`${BASE}/search?q=${encodeURIComponent(query.trim())}&page=${page}`),
-    );
-    return doc.select(".doujin-col").flatMap((card) => {
-      const link = card.querySelector('a.cover[href*="/d/"]');
-      const title = card.querySelector(".title")?.text();
-      if (!link || !title) return [];
-      const cover = card.querySelector("img[data-src]")?.getAttribute("data-src");
-      return [
-        {
-          title,
-          url: absolute(link.getAttribute("href") ?? ""),
-          cover: cover ? absolute(cover) : undefined,
-          kind: /** @type {Kind} */ ("manga"),
-        },
-      ];
-    });
+    return results(query.trim(), page);
+  },
+
+  popular(page) {
+    return results(ALL, page, "popular");
+  },
+
+  // Search lists the newest first.
+  latest(page) {
+    return results(ALL, page);
   },
 
   chapters(url) {

@@ -39,27 +39,11 @@ function kindOf(text) {
     : undefined;
 }
 
-extension({
-  info: {
-    id: "weebcentral",
-    name: "Weeb Central",
-    lang: "en",
-    kinds: ["manga", "manhwa", "manhua"],
-    version: "1.0.1",
-    api: 2,
-    content: "mixed",
-    site: BASE,
-  },
-
-  search(query, page) {
-    // The site fetches every match at once (capped at 32) and has no second page.
-    if (page > 1) return [];
-    const doc = html(
-      get(
-        `/search/data?author=&text=${encodeURIComponent(query.trim())}&display_mode=Full+Display`,
-      ),
-    );
-    return doc.select("article.bg-base-300").flatMap((entry) => {
+/** The series the search fragment endpoint lists for params. @param {string} params */
+function results(params) {
+  return html(get(`/search/data?${params}&display_mode=Full+Display`))
+    .select("article.bg-base-300")
+    .flatMap((entry) => {
       const link = entry.querySelector("a.link");
       if (!link) return [];
       const field = (/** @type {string} */ label) =>
@@ -80,6 +64,36 @@ extension({
         },
       ];
     });
+}
+
+/** A page of every series, in one of the search's sort orders. @param {string} sort @param {number} page */
+const sorted = (sort, page) =>
+  results(`text=&sort=${sort}&order=Descending&limit=32&offset=${(page - 1) * 32}`);
+
+extension({
+  info: {
+    id: "weebcentral",
+    name: "Weeb Central",
+    lang: "en",
+    kinds: ["manga", "manhwa", "manhua"],
+    version: "1.1.0",
+    api: 2,
+    content: "mixed",
+    site: BASE,
+  },
+
+  search(query, page) {
+    // The site fetches every match at once (capped at 32) and has no second page.
+    if (page > 1) return [];
+    return results(`author=&text=${encodeURIComponent(query.trim())}`);
+  },
+
+  popular(page) {
+    return sorted("Popularity", page);
+  },
+
+  latest(page) {
+    return sorted("Latest+Updates", page);
   },
 
   chapters(url) {

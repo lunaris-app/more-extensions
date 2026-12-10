@@ -22,13 +22,31 @@ function kindOf(text) {
     : undefined;
 }
 
+/** A page of the site's title list. @param {"views" | "latest"} order @param {number} page */
+function titles(order, page) {
+  const res = fetch(`${BASE}/manga/${page > 1 ? `page/${page}/` : ""}?m_orderby=${order}`);
+  // WordPress answers 404 past the last page.
+  if (res.status === 404 && page > 1) return [];
+  if (res.status !== 200) throw new Error(`MangaRead: HTTP ${res.status}`);
+  return html(res.text)
+    .select(".page-item-detail")
+    .flatMap((card) => {
+      const link = card.querySelector(".post-title a");
+      const title = link?.text();
+      if (!link || !title) return [];
+      const img = card.querySelector("img");
+      const cover = img?.getAttribute("data-src") || img?.getAttribute("src") || undefined;
+      return [{ title, url: link.getAttribute("href") ?? "", cover }];
+    });
+}
+
 extension({
   info: {
     id: "mangaread",
     name: "MangaRead",
     lang: "en",
     kinds: ["manga", "manhwa", "manhua"],
-    version: "1.0.1",
+    version: "1.1.0",
     api: 2,
     content: "mixed",
     site: BASE,
@@ -55,6 +73,14 @@ extension({
         },
       ];
     });
+  },
+
+  popular(page) {
+    return titles("views", page);
+  },
+
+  latest(page) {
+    return titles("latest", page);
   },
 
   chapters(url) {

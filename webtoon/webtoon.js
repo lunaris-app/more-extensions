@@ -31,23 +31,11 @@ function count(text) {
   return Math.round(n * scale);
 }
 
-extension({
-  info: {
-    id: "webtoon",
-    name: "WEBTOON",
-    lang: "en",
-    kinds: ["manhwa", "manhua", "manga"],
-    version: "1.0.1",
-    api: 2,
-    content: "mixed",
-    site: BASE,
-  },
-
-  search(query, page) {
-    const doc = html(
-      get(`${BASE}/en/search?keyword=${encodeURIComponent(query.trim())}&page=${page}`),
-    );
-    return doc.select("ul.webtoon_list > li > a.link").flatMap((a) => {
+/** The title cards of a search, ranking or originals page. @param {string} path */
+function cards(path) {
+  return html(get(BASE + path))
+    .select("ul.webtoon_list > li > a.link")
+    .flatMap((a) => {
       const title = a.querySelector("strong.title")?.text();
       const href = a.getAttribute("href");
       if (!title || !href) return [];
@@ -60,6 +48,32 @@ extension({
         },
       ];
     });
+}
+
+extension({
+  info: {
+    id: "webtoon",
+    name: "WEBTOON",
+    lang: "en",
+    kinds: ["manhwa", "manhua", "manga"],
+    version: "1.1.0",
+    api: 2,
+    content: "mixed",
+    site: BASE,
+  },
+
+  search(query, page) {
+    return cards(`/en/search?keyword=${encodeURIComponent(query.trim())}&page=${page}`);
+  },
+
+  // The Originals ranking: one page.
+  popular(page) {
+    return page > 1 ? [] : cards("/en/ranking/popular");
+  },
+
+  // Today's Originals, most recently updated first: one page.
+  latest(page) {
+    return page > 1 ? [] : cards("/en/originals?sortOrder=UPDATE");
   },
 
   chapters(url) {

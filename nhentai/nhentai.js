@@ -52,13 +52,25 @@ function gallery(url) {
   return data;
 }
 
+/** The galleries of a search or list answer. @param {string} path */
+function list(path) {
+  /** @type {{ result: SearchItem[] }} */
+  const body = JSON.parse(get(path));
+  return body.result.map((item) => ({
+    title: titleOf(item),
+    url: `${BASE}/g/${item.id}/`,
+    cover: item.thumbnail ? `${THUMBS}/${item.thumbnail}` : undefined,
+    kind: /** @type {Kind} */ ("manga"),
+  }));
+}
+
 extension({
   info: {
     id: "nhentai",
     name: "nhentai",
     lang: "multi",
     kinds: ["manga"],
-    version: "1.0.0",
+    version: "1.1.0",
     api: 1,
     content: "nsfw",
     site: BASE,
@@ -66,16 +78,16 @@ extension({
   },
 
   search(query, page) {
-    /** @type {{ result: SearchItem[] }} */
-    const body = JSON.parse(
-      get(`/search?query=${encodeURIComponent(query.trim())}&page=${page}`),
-    );
-    return body.result.map((item) => ({
-      title: titleOf(item),
-      url: `${BASE}/g/${item.id}/`,
-      cover: item.thumbnail ? `${THUMBS}/${item.thumbnail}` : undefined,
-      kind: /** @type {Kind} */ ("manga"),
-    }));
+    return list(`/search?query=${encodeURIComponent(query.trim())}&page=${page}`);
+  },
+
+  // A query that matches every gallery: search needs one.
+  popular(page) {
+    return list(`/search?query=${encodeURIComponent("pages:>0")}&sort=popular&page=${page}`);
+  },
+
+  latest(page) {
+    return list(`/galleries?page=${page}`);
   },
 
   chapters(url) {
