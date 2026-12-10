@@ -10,10 +10,7 @@
     "site": "https://asmhentai.com",
     "content": "nsfw",
     "script": "asmhentai/asmhentai.js",
-    "sha256": "21bf0bf5bb4fa6f8731567235f7d75e05b084d4ab2278561329759e16cb64e5b",
-    "listings": [
-      "latest"
-    ]
+    "sha256": "21bf0bf5bb4fa6f8731567235f7d75e05b084d4ab2278561329759e16cb64e5b"
   },
   {
     "id": "dynasty-scans",
@@ -26,10 +23,7 @@
     "site": "https://dynasty-scans.com",
     "content": "mixed",
     "script": "dynasty-scans/dynasty-scans.js",
-    "sha256": "209aaabcc2fd2d546374753b5766073228a12f3610421a6e23e70549a982b0bb",
-    "listings": [
-      "latest"
-    ]
+    "sha256": "209aaabcc2fd2d546374753b5766073228a12f3610421a6e23e70549a982b0bb"
   },
   {
     "id": "hitomi",
@@ -42,11 +36,7 @@
     "site": "https://hitomi.la",
     "content": "nsfw",
     "script": "hitomi/hitomi.js",
-    "sha256": "96234e03c45f1132b3c0db1f058723f55ba9c8398c43700d2c5d8abbcd264751",
-    "listings": [
-      "popular",
-      "latest"
-    ]
+    "sha256": "96234e03c45f1132b3c0db1f058723f55ba9c8398c43700d2c5d8abbcd264751"
   },
   {
     "id": "mangapill",
@@ -60,11 +50,7 @@
     "site": "https://mangapill.com",
     "content": "mixed",
     "script": "mangapill/mangapill.js",
-    "sha256": "324bb29da95c450d6984fc097ad2e7ccc241f860af23c1845c5408821291c4b1",
-    "listings": [
-      "popular",
-      "latest"
-    ]
+    "sha256": "324bb29da95c450d6984fc097ad2e7ccc241f860af23c1845c5408821291c4b1"
   },
   {
     "id": "mangaread",
@@ -79,11 +65,7 @@
     "site": "https://www.mangaread.org",
     "content": "mixed",
     "script": "mangaread/mangaread.js",
-    "sha256": "85cc1dd68d1cd921432ba4f88c74786c3e3c69f9097eae2c3d3e9b81f2aeef74",
-    "listings": [
-      "popular",
-      "latest"
-    ]
+    "sha256": "85cc1dd68d1cd921432ba4f88c74786c3e3c69f9097eae2c3d3e9b81f2aeef74"
   },
   {
     "id": "manhuaplus",
@@ -96,11 +78,7 @@
     "site": "https://manhuaplus.com",
     "content": "mixed",
     "script": "manhuaplus/manhuaplus.js",
-    "sha256": "1929531d8ca1df49b5f8cd78ee13f0d1cabb7a3d7f130cde51160c555006c4fd",
-    "listings": [
-      "popular",
-      "latest"
-    ]
+    "sha256": "1929531d8ca1df49b5f8cd78ee13f0d1cabb7a3d7f130cde51160c555006c4fd"
   },
   {
     "id": "nhentai",
@@ -114,11 +92,7 @@
     "content": "nsfw",
     "script": "nhentai/nhentai.js",
     "sha256": "da4315fe88d5b0d7ba43abcd0248d85033f9086d04215f3231a5d99f3c1b1fc3",
-    "terms": "nhentai limits anonymous API use to ten requests a minute.",
-    "listings": [
-      "popular",
-      "latest"
-    ]
+    "terms": "nhentai limits anonymous API use to ten requests a minute."
   },
   {
     "id": "novelbuddy",
@@ -131,11 +105,7 @@
     "site": "https://novelbuddy.me",
     "content": "mixed",
     "script": "novelbuddy/novelbuddy.js",
-    "sha256": "89b510b1cc89b0e81fc183bb73dc34887db9ee6405247542e34c1e5f56f17315",
-    "listings": [
-      "popular",
-      "latest"
-    ]
+    "sha256": "89b510b1cc89b0e81fc183bb73dc34887db9ee6405247542e34c1e5f56f17315"
   },
   {
     "id": "novelfire",
@@ -148,11 +118,7 @@
     "site": "https://novelfire.net",
     "content": "mixed",
     "script": "novelfire/novelfire.js",
-    "sha256": "8b6eea5024ab447cfe2f0d395e4b8c25228423b1d655c027bb3e5df7a1e9f458",
-    "listings": [
-      "popular",
-      "latest"
-    ]
+    "sha256": "8b6eea5024ab447cfe2f0d395e4b8c25228423b1d655c027bb3e5df7a1e9f458"
   },
   {
     "id": "three-hentai",
@@ -165,11 +131,7 @@
     "site": "https://3hentai.net",
     "content": "nsfw",
     "script": "three-hentai/three-hentai.js",
-    "sha256": "38213aa238a9b13bbc9f773fa566d1e40a13a16ec646c03212ef6d6b168302b4",
-    "listings": [
-      "popular",
-      "latest"
-    ]
+    "sha256": "38213aa238a9b13bbc9f773fa566d1e40a13a16ec646c03212ef6d6b168302b4"
   },
   {
     "id": "webtoon",
@@ -184,11 +146,7 @@
     "site": "https://www.webtoons.com",
     "content": "mixed",
     "script": "webtoon/webtoon.js",
-    "sha256": "deb45f13ea48a184563da451f590ab2bbe226d00acbe239fe68518d0fb92ba2e",
-    "listings": [
-      "popular",
-      "latest"
-    ]
+    "sha256": "deb45f13ea48a184563da451f590ab2bbe226d00acbe239fe68518d0fb92ba2e"
   },
   {
     "id": "weebcentral",
@@ -203,10 +161,6 @@
     "site": "https://weebcentral.com",
     "content": "mixed",
     "script": "weebcentral/weebcentral.js",
-    "sha256": "071d7a07fb068145e18d7ee2c6db6cbc93d52321634999ce3c46c364e5dccfd6",
-    "listings": [
-      "popular",
-      "latest"
-    ]
+    "sha256": "071d7a07fb068145e18d7ee2c6db6cbc93d52321634999ce3c46c364e5dccfd6"
   }
 ]
