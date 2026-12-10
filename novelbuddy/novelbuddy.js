@@ -35,33 +35,40 @@ const count = (text) => {
   return n || undefined;
 };
 
+/** The novels of a search or listing page's data. @param {any[] | undefined} items */
+const novels = (items) =>
+  (items ?? []).map((item) => ({
+    title: item.name,
+    url: BASE + item.url,
+    cover: item.cover || undefined,
+    kind: /** @type {Kind} */ ("novel"),
+    author: item.authors?.[0]?.name,
+  }));
+
 extension({
   info: {
     id: "novelbuddy",
     name: "NovelBuddy",
     lang: "en",
     kinds: ["novel"],
-    version: "1.0.0",
+    version: "1.1.0",
     api: 1,
     content: "mixed",
     site: BASE,
   },
 
   search(query, page) {
-    /** @type {{ props: { pageProps: { ssrItems?: any[], ssrPagination?: { has_next?: boolean } } } }} */
-    const data = pageData(
-      get(`${BASE}/search?q=${encodeURIComponent(query.trim())}&page=${page}`),
-    );
-    const props = data.props.pageProps;
-    const items = props.ssrItems ?? [];
-    if (!items.length) return [];
-    return items.map((item) => ({
-      title: item.name,
-      url: BASE + item.url,
-      cover: item.cover || undefined,
-      kind: /** @type {Kind} */ ("novel"),
-      author: item.authors?.[0]?.name,
-    }));
+    const url = `${BASE}/search?q=${encodeURIComponent(query.trim())}&page=${page}`;
+    return novels(pageData(get(url)).props.pageProps.ssrItems);
+  },
+
+  // The site's ranking, by today's reads.
+  popular(page) {
+    return novels(pageData(get(`${BASE}/ranking?page=${page}`)).props.pageProps.initialItems);
+  },
+
+  latest(page) {
+    return novels(pageData(get(`${BASE}/latest?page=${page}`)).props.pageProps.items);
   },
 
   chapters(url) {

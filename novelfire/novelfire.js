@@ -32,25 +32,17 @@ function bookPath(url) {
   return m[1];
 }
 
-extension({
-  info: {
-    id: "novelfire",
-    name: "NovelFire",
-    lang: "en",
-    kinds: ["novel"],
-    version: "1.0.1",
-    api: 2,
-    content: "mixed",
-    site: BASE,
-  },
-
-  search(query, page) {
-    const doc = html(get(`${BASE}/search?keyword=${encodeURIComponent(query.trim())}&page=${page}`));
-    return doc.select("li.novel-item").flatMap((item) => {
+/** The novels of a search or listing page. @param {string} path */
+function novels(path) {
+  return html(get(BASE + path))
+    .select("li.novel-item")
+    .flatMap((item) => {
       const link = item.querySelector('a[href^="/book/"]');
       const title = item.querySelector("h4.novel-title")?.text();
       if (!link || !title) return [];
-      const cover = item.querySelector("img")?.getAttribute("src");
+      // Listing pages load covers lazily, from data-src.
+      const img = item.querySelector("img");
+      const cover = img?.getAttribute("data-src") || img?.getAttribute("src");
       return [
         {
           title,
@@ -59,6 +51,30 @@ extension({
         },
       ];
     });
+}
+
+extension({
+  info: {
+    id: "novelfire",
+    name: "NovelFire",
+    lang: "en",
+    kinds: ["novel"],
+    version: "1.1.0",
+    api: 2,
+    content: "mixed",
+    site: BASE,
+  },
+
+  search(query, page) {
+    return novels(`/search?keyword=${encodeURIComponent(query.trim())}&page=${page}`);
+  },
+
+  popular(page) {
+    return novels(`/genre-all/sort-popular/status-all/all-novel?page=${page}`);
+  },
+
+  latest(page) {
+    return novels(`/latest-release-novels?page=${page}`);
   },
 
   chapters(url) {

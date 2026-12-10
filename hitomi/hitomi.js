@@ -90,8 +90,8 @@ function imageHost(hash, map, fallback) {
   return `w${index + 1}`;
 }
 
-// The search page fetches its result blocks itself, so wait inside the page
-// until the list or the "no results" message appears, then read the cards.
+// Search and list pages fetch their result blocks themselves, so wait inside the
+// page until the list or the "no results" message appears, then read the cards.
 const SEARCH_SCRIPT = `new Promise((resolve) => {
   const collect = () => JSON.stringify(
     Array.from(document.querySelectorAll(".gallery-content .dj")).flatMap((card) => {
@@ -133,13 +133,20 @@ const SEARCH_SCRIPT = `new Promise((resolve) => {
   }, 8000);
 })`;
 
+/** A page of one of the site's doujinshi lists, the cards search reads. @param {string} path */
+function list(path) {
+  /** @type {Item[]} */
+  const items = JSON.parse(render(BASE + path, { script: SEARCH_SCRIPT }) || "[]");
+  return items;
+}
+
 extension({
   info: {
     id: "hitomi",
     name: "Hitomi.la",
     lang: "multi",
     kinds: ["manga"],
-    version: "1.0.0",
+    version: "1.1.0",
     api: 2,
     content: "nsfw",
     site: BASE,
@@ -155,6 +162,14 @@ extension({
     /** @type {Item[]} */
     const items = JSON.parse(raw || "[]");
     return items;
+  },
+
+  popular(page) {
+    return list(`/type/popular/week/doujinshi-all.html?page=${page}`);
+  },
+
+  latest(page) {
+    return list(`/type/doujinshi-all.html?page=${page}`);
   },
 
   chapters(url) {

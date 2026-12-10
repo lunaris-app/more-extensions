@@ -33,24 +33,14 @@ const STATUS = /** @type {Record<string, string>} */ ({
   discontinued: "cancelled",
 });
 
-extension({
-  info: {
-    id: "mangapill",
-    name: "MangaPill",
-    lang: "en",
-    kinds: ["manga", "manhua"],
-    version: "1.0.1",
-    api: 2,
-    content: "mixed",
-    site: BASE,
-  },
-
-  search(query, page) {
-    const doc = html(get(`/search?q=${encodeURIComponent(query.trim())}&page=${page}`));
-    // The site lists real matches first and then pads the same grid with
-    // unrelated titles, so keep only what the query words appear in.
-    const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    return doc.select("div.my-3.grid > div").flatMap((card) => {
+/**
+ * The title cards of the search grid, or of the home page's trending one.
+ * @param {string} path @param {string[]} words kept only when every one is in the title
+ */
+function cards(path, words) {
+  return html(get(path))
+    .select("div.my-3.grid > div")
+    .flatMap((card) => {
       const link = card.querySelector('a[href^="/manga/"]');
       const title = card.querySelector("div.font-black")?.text();
       if (!link || !title) return [];
@@ -69,6 +59,45 @@ extension({
         },
       ];
     });
+}
+
+extension({
+  info: {
+    id: "mangapill",
+    name: "MangaPill",
+    lang: "en",
+    kinds: ["manga", "manhua"],
+    version: "1.1.0",
+    api: 2,
+    content: "mixed",
+    site: BASE,
+  },
+
+  search(query, page) {
+    // The site lists real matches first and then pads the same grid with
+    // unrelated titles, so keep only what the query words appear in.
+    const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return cards(`/search?q=${encodeURIComponent(query.trim())}&page=${page}`, words);
+  },
+
+  // The home page's "Trending" titles: one page.
+  popular(page) {
+    return page > 1 ? [] : cards("/", []);
+  },
+
+  // The titles of the newest chapters: one page.
+  latest(page) {
+    if (page > 1) return [];
+    /** @type {Item[]} */
+    const items = [];
+    for (const card of html(get("/chapters")).select("div.grid > div")) {
+      const link = card.querySelector('a[href^="/manga/"]');
+      const url = absolute(link?.getAttribute("href") ?? "");
+      if (!link || items.some((item) => item.url === url)) continue;
+      const cover = card.querySelector("img[data-src]")?.getAttribute("data-src");
+      items.push({ title: link.text(), url, cover: cover ?? undefined });
+    }
+    return items;
   },
 
   chapters(url) {
