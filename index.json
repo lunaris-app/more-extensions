@@ -19,11 +19,11 @@
     "kinds": [
       "manga"
     ],
-    "version": "1.1.0",
+    "version": "1.1.1",
     "site": "https://dynasty-scans.com",
     "content": "mixed",
     "script": "dynasty-scans/dynasty-scans.js",
-    "sha256": "209aaabcc2fd2d546374753b5766073228a12f3610421a6e23e70549a982b0bb"
+    "sha256": "c947cecb18f04860aa842ec5507b022a420b0f9526fba607644d2796cddfff8c"
   },
   {
     "id": "hitomi",

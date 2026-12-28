@@ -34,16 +34,16 @@ extension({
     name: "Dynasty Scans",
     lang: "en",
     kinds: ["manga"],
-    version: "1.1.0",
+    version: "1.1.1",
     api: 2,
     content: "mixed",
     site: BASE,
   },
 
   search(query, page) {
-    const doc = html(
-      get(`${BASE}/search?q=${encodeURIComponent(query.trim())}&page=${page}`),
-    );
+    // Only series, or chapters and tags fill the page.
+    const q = `q=${encodeURIComponent(query.trim())}&classes%5B%5D=Series`;
+    const doc = html(get(`${BASE}/search?${q}&page=${page}`));
     return doc.select("dl.chapter-list dd").flatMap((row) => {
       const link = row.querySelector("a.name");
       const href = link?.getAttribute("href") ?? "";
