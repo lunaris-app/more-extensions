@@ -14,6 +14,9 @@ function get(url) {
 /** @param {string} text */
 const clean = (text) => text.replace(/\s+/g, " ").trim();
 
+// Folders the site lists as chapters by mistake, with no pages in them.
+const STRAY = /^(mu-plugins|[a-z]\d)$/i;
+
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 
 /** "November 23, 2023" as "2023-11-23"; anything else is left out. @param {string} text */
@@ -49,7 +52,7 @@ extension({
     name: "ManhuaPlus",
     lang: "en",
     kinds: ["manhua"],
-    version: "1.1.0",
+    version: "1.1.1",
     api: 2,
     content: "mixed",
     site: BASE,
@@ -95,7 +98,7 @@ extension({
     return doc.select(".wp-manga-chapter").flatMap((row) => {
       const link = row.querySelector("a");
       const title = link?.text();
-      if (!link || !title) return [];
+      if (!link || !title || STRAY.test(title)) return [];
       return [
         {
           title,
