@@ -67,7 +67,7 @@ extension({
     name: "MangaPill",
     lang: "en",
     kinds: ["manga", "manhua"],
-    version: "1.1.0",
+    version: "1.1.1",
     api: 2,
     content: "mixed",
     site: BASE,
@@ -95,7 +95,7 @@ extension({
       const url = absolute(link?.getAttribute("href") ?? "");
       if (!link || items.some((item) => item.url === url)) continue;
       const cover = card.querySelector("img[data-src]")?.getAttribute("data-src");
-      items.push({ title: link.text(), url, cover: cover ?? undefined });
+      items.push({ title: clean(link.text()), url, cover: cover ?? undefined });
     }
     return items;
   },

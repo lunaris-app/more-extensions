@@ -46,11 +46,11 @@
       "manga",
       "manhua"
     ],
-    "version": "1.1.0",
+    "version": "1.1.1",
     "site": "https://mangapill.com",
     "content": "mixed",
     "script": "mangapill/mangapill.js",
-    "sha256": "324bb29da95c450d6984fc097ad2e7ccc241f860af23c1845c5408821291c4b1"
+    "sha256": "dbe06a53703e98c5f16fc98cb322965fb71846f20b22d08939e275cebf0b5990"
   },
   {
     "id": "mangaread",
