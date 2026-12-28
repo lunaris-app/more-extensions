@@ -19,11 +19,11 @@
     "kinds": [
       "manga"
     ],
-    "version": "1.1.0",
+    "version": "1.1.1",
     "site": "https://dynasty-scans.com",
     "content": "mixed",
     "script": "dynasty-scans/dynasty-scans.js",
-    "sha256": "209aaabcc2fd2d546374753b5766073228a12f3610421a6e23e70549a982b0bb"
+    "sha256": "c947cecb18f04860aa842ec5507b022a420b0f9526fba607644d2796cddfff8c"
   },
   {
     "id": "hitomi",
@@ -46,11 +46,11 @@
       "manga",
       "manhua"
     ],
-    "version": "1.1.0",
+    "version": "1.1.1",
     "site": "https://mangapill.com",
     "content": "mixed",
     "script": "mangapill/mangapill.js",
-    "sha256": "324bb29da95c450d6984fc097ad2e7ccc241f860af23c1845c5408821291c4b1"
+    "sha256": "dbe06a53703e98c5f16fc98cb322965fb71846f20b22d08939e275cebf0b5990"
   },
   {
     "id": "mangaread",
@@ -74,11 +74,11 @@
     "kinds": [
       "manhua"
     ],
-    "version": "1.1.0",
+    "version": "1.1.1",
     "site": "https://manhuaplus.com",
     "content": "mixed",
     "script": "manhuaplus/manhuaplus.js",
-    "sha256": "1929531d8ca1df49b5f8cd78ee13f0d1cabb7a3d7f130cde51160c555006c4fd"
+    "sha256": "f3d9f56e5f27362ebf7bcb3cb7ef47529afb27f476a8d085abf8f27e01ca078d"
   },
   {
     "id": "nhentai",
